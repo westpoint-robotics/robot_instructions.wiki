@@ -59,13 +59,63 @@ The following is a common list of situations for setting up a Linux box.  Each s
 
 **3. Use Clonezilla to image the desired machine**
 
-**4. Install ROS**
+  These instructions have been validated with Dell computers, but should apply with little difference to an Intel NUC, Gigabyte Brix, etc.  Note, there are short hand comments used below.  For example, "TAB < OK >" means press <kbd>Tab</kbd> until you highlight "< OK >", and then press <kbd>Enter</kbd>.  What is detailed below essentially follows Clonezilla's [restore disk image instructions](https://clonezilla.org/show-live-doc-content.php?topic=clonezilla-live/doc/02_Restore_disk_image) starting at E.  There may be minor differences, but most will be stylistic.
 
-**5. Additional installations and settings**
+  A.  If you are imaging something other than a laptop, make sure you have a keyboard, mouse and monitor connected.
+  
+  B. With power OFF, plug in your Clonezilla USB drive.
+  
+  C. Turn power ON.
 
-**6. Project specific setup**
+  D. At the "Dell" (or similar) splash screen, hold <kbd>F2</kbd> until you are taken to BIOS.
 
-***
+  E. In the "General" tab, navigate to "Boot Sequence" and make sure USB Storage Device is at the top of the list.
+
+  F. Under "Secure Boot", navigate to "Secure Boot Enable" and verify that it is disabled.
+
+  G. Click <kbd>Apply</kbd>, then OK and exit.
+
+  H. The computer should reboot automatically, otherwise power it ON.
+
+  I. If everything is set correctly, the computer will have booted to the Clonezilla USB, and "Clonezilla live (VGA 800X600)" will be selected.  Press <kbd>Enter</kdb> to continue booting.
+
+  J. English TAB < OK >
+
+  K. Default keyboard TAB < OK >
+
+  L. Start Clonezilla TAB < OK >
+
+  M. device-image TAB < OK >
+
+  N. local_dev TAB < OK >
+
+  O. Plug in the USB, or Hard Drive that has the image to be burned.
+
+  P. Wait five seconds, and press <kbd>Enter</kbd>
+
+  Q. Arrow down to sdc1 (** this could be sdb1 as indicated in the Clonezilla instructions, as long as it isn't sda#, which is how the computer being imaged will be designated **), TAB < OK >
+
+  R. There should be only one image to select, but in case there are multiple, you will be looking for one with a name similar to "2020-08-26-17-img_ROS301AUG_26_CZ_IMG".  Select the desired image, and TAB to < DONE >.
+
+  S. Beginner Mode
+
+  T. Select sda as the disk to be overwritten.  TAB < OK >.
+
+  U. TAB < OK > for "Yes, check the image before restoring"
+
+  V. Keep the default to choose what to do after restoring the image, unless you know you want to reboot or poweroff.  Make your selection and TAB < OK >.
+
+  W. When prompted, pres <kbd> Enter </kbd>
+
+  X. You will be prompted to enter "y" twice to continue.  For each, press <kbd>y</kbd> and <kbd>Enter</kbd>.
+
+  Y. Imaging will take several minutes, around 10 to 15.  If everything executes properly, select the option to poweroff.
+
+  Z. Once the computer is shut down, unplug the drive with the image, and the drive with Clonezilla.  You should now be able to power on your newly imaged machine and have it boot to the newly burned image.
+  
+**4. Installs and Setup**
+
+This is where ROS installation, installation of other tools (e.g. Google Chrome, terminator, etc.) will take place, as well as any settings will happen.  This can be done step by step, or via script (robot_instructions->system->ros_and_tool_setup.sh).  In the case of the script, you will have to make a few edits, as explained below.
 
 ## Embedded Computer
 
