@@ -25,8 +25,8 @@ As implied above, no robotic platform is needed to perform SLAM (from here on "C
 * You will be using a LiDAR, or depth camera, and an IMU.
 
 ### Selections
-* Mobile Platform
-* Visual Sensor
+* Mobile Platform (see the Index in the sidebar)
+* Visual Sensor (see Index)
 * IMU
    * Onboard: embedded in the mobile platform.  
    * [Microstrain](https://github.com/ros-drivers/microstrain_mips) GX5 series.  
@@ -38,7 +38,7 @@ As implied above, no robotic platform is needed to perform SLAM (from here on "C
 ## Object Categorization
 
 The primary approach used for object categorization in the Robotics Center is called You Only Look Once (YOLO).  This is a computationally intense algorithm, and requires [HARDWARE].  For relevant software set up and usage,follow [YOLO with ROS](https://github.com/westpoint-robotics/darknet-yolov3-ros).  
-In terms of camera hardware and ROS packages, you can go as simple as a web camera.  However, higher end cameras will give you better results, and may make it easier to implement other algorithms, such as SLAM, or threat assessment.  The [FLIR](https://www.flir.com/browse/industrial/machine-vision-cameras/) Blackfly cameras are robotics quality RGB cameras, and can be used with installation of the ROS compliant [Spinnaker](https://github.com/westpoint-robotics/usma_spinnaker) packages.   Intel's [depth and tracking cameras](https://www.intelrealsense.com/) are good options if you also want to perform SLAM, if you want information on where a categorized object of interest is relative to your robot, if you want to track such an object, or some combination of the above.  For any of the RealSense cameras, you will need the ROS RealSense [camera and description](https://github.com/IntelRealSense/realsense-ros) packages, as well as [librealsense drivers]().
+In terms of camera hardware and ROS packages, you can go as simple as a web camera.  However, higher end cameras will give you better results, and may make it easier to implement other algorithms, such as SLAM, or threat assessment.  The [FLIR](https://www.flir.com/browse/industrial/machine-vision-cameras/) Blackfly cameras are robotics quality RGB cameras, and can be used with installation of the ROS compliant [Spinnaker](https://github.com/westpoint-robotics/usma_spinnaker) packages.   Intel's [depth and tracking cameras](https://www.intelrealsense.com/) are good options if you also want to perform SLAM, if you want information on where a categorized object of interest is relative to your robot, if you want to track such an object, or some combination of the above.  For any of the RealSense cameras, you will need the ROS RealSense [camera and description](https://github.com/IntelRealSense/realsense-ros) packages, as well as [librealsense drivers](https://github.com/IntelRealSense/librealsense2-release).
 
 ***
 
