@@ -13,5 +13,10 @@ The intention for this repository is to facilitate efforts of USMA West Point ca
 * For projects requiring a smaller embedded device (e.g. [Raspberry Pi or Odroid](https://github.com/westpoint-robotics/usma_embedded_computer)), you will need to make sure it is properly configured, and set up with ROS as needed.
 
 
+***
+
+[TODO]  List other pages/resources by category.
+
+
 
 
