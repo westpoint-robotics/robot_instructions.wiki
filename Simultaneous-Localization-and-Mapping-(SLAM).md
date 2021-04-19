@@ -6,13 +6,13 @@ Simultaneous Localization and Mapping, or SLAM refers to a category of algorithm
 As implied above, no robotic platform is needed to perform SLAM (from here on "Cartographer" will be used interchangeably for SLAM and Google's implementation as such).  However, we will be proceeding under some assumptions, and you will need to make decisions on the particular sensors to use for your system to work, whether that system is built into a backpack, sitting on a push cart, or integrated into a robot or car.
 
 ## Assumptions
-* You will be using a computer (see Computer and Embedded Device Setup) running Linux with ROS installed.
+* You will be using a computer (see [Computer and Embedded Device Setup](https://github.com/westpoint-robotics/robot_instructions/wiki/Computer-and-Embedded-Device-Setup)) running Linux with ROS installed.
 * You will be using a mobile platform, either an Unmanned Ground Vehicle (UGV), or an Unmanned Aerial Vehicle (UAV).
 * You will be using a LiDAR, or depth camera, and an IMU.
 
 ## Selections
 * Mobile Platform (see the Index in the sidebar)
-* Visual Sensor (see Index)
+* Pointcloud/Laser Scan Sensor (see Index)
 * IMU
    * Onboard: embedded in the mobile platform.  
    * [Microstrain](https://github.com/ros-drivers/microstrain_mips) GX5 series.  
