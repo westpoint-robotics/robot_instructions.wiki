@@ -1,6 +1,6 @@
 ## Overview
 
-Setting up a Linux box for the purposes of these instructions, refers to, at bare minimum, installing the most recent distribution of Ubuntu used in the Robotics Research Center (RRC) in the EECS department.  This could be for a development laptop (Dell machines, labeled "ROS3##"), a companion computer for a robot (e.g. Intel NUC), or for an embedded device, such as a Raspberry Pi.  The sections below treat development and companion computers the same, with commentary as needed on how you might treat each differently, and in what ways they should be kept in agreement with one another.  Not all steps discussed will be necessary for everyone, or every situation.  Guidance is given for when each step might be appropriate.
+Setting up a Linux box for the purposes of these instructions, refers to, at bare minimum, installing the most recent distribution of Ubuntu used in the Robotics Research Center (RRC) in the EECS department.  This could be for a development laptop (Dell machines, labeled "ROS3##"), or a companion computer for a robot (e.g. Intel NUC).  The sections below treat development and companion computers the same, with commentary as needed on how you might treat each differently, and in what ways they should be kept in agreement with one another.  Not all steps discussed will be necessary for everyone, or every situation.  Guidance is given for when each step might be appropriate.
 
 ***
 
