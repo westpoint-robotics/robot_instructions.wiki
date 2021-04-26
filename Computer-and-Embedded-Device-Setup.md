@@ -1,5 +1,9 @@
-## Overview
+## Piecewise Installation and Setup (Full Computer)
+Instructions for setting up a development laptop, NUC, etc.  This kind of setup is tailored toward teaching and research faculty, rather than cadets. The [os_setup](https://github.com/westpoint-robotics/os-setup) instruction set covers installation of Ubuntu, ROS, and other tools, along with setting of various preferences that will make these computers more accessible to cadets, and or properly configured for your specific requirements.
 
-* For nearly all projects, you will need a [ROS](http://wiki.ros.org/) enabled Linux computer.  For some projects this will just be a development laptop, though for many projects, you may also need a Linux machine as the main computer you use for your robot.  If you are a cadet, please consult an instructor or advisor.  For faculty members needing to set up or restore a computer to have basic ROS functionality, see [os-setup](https://github.com/westpoint-robotics/os-setup).  The os-setup repository has a number of avenues to explore depending on your specific needs.  For guidance, and additional detail, please see the [Linux Box Setup](https://github.com/westpoint-robotics/robot_instructions/wiki/Linux-Box-Setup) page.
+## Setup from Existing Configuration (Full Computer)
+Set up a laptop, Intel NUC, or the like from an image of a computer that is taken to be a complete base line solution for a project.  For example, if you have an Intel NUC that has a solution for running Google Cartographer with a specific mobile platform, the [Computer Clone Setup](https://github.com/westpoint-robotics/robot_instructions/wiki/Linux-Box-Setup) instruction set will show you how to make an image of that computer, and burn it to a comparable NUC, thus replicating the solution to be installed on a mobile platform of the same type (or a different mobile platform with the correct changes to relevant packages).
 
-* For projects requiring a smaller embedded device (e.g. [Raspberry Pi or Odroid](https://github.com/westpoint-robotics/usma_embedded_computer)), you will need to make sure it is properly configured, and set up with ROS as needed.
+## Piecewise Installation and Setup (Embedded Computer)
+Set up a Raspberry Pi (RPi), or Odroid to run Linux (Ubuntu-Mate is the RRC Standard).  See [usma_embedded_computer](https://github.com/westpoint-robotics/usma_embedded_computer)
+
