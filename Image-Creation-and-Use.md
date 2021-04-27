@@ -11,7 +11,11 @@ This instruction set covers imaging a computer with a Linux based image.  You wi
 
 ## 1. Find or Create an Image
 
-You can find images for [Ubuntu 18.04](http://releases.ubuntu.com/18.04/ubuntu-18.04.5-desktop-amd64.iso) and [Ubuntu 20.04](http://releases.ubuntu.com/20.04/ubuntu-20.04.2.0-desktop-amd64.iso) in the releases pages for ubuntu.com.  **As of April 2021, Ubuntu 20.04 is not widely used in the RRC.**  If you are trying to image a hard drive, and then burn that image to a new target drive, follow [these instructions](https://clonezilla.org/show-live-doc-content.php?topic=clonezilla-live/doc/04_Create_Recovery_Clonezilla) from Clonezilla.  Before that, you will need a USB drive with Clonezilla installed (see 2).
+You can find images for [Ubuntu 18.04](http://releases.ubuntu.com/18.04/ubuntu-18.04.5-desktop-amd64.iso) and [Ubuntu 20.04](http://releases.ubuntu.com/20.04/ubuntu-20.04.2.0-desktop-amd64.iso) in the releases pages for ubuntu.com.  **As of April 2021, Ubuntu 20.04 is not widely used in the RRC.**  If you are trying to image a hard drive, and then burn that image to a new target drive, follow [these instructions](https://clonezilla.org/show-live-doc-content.php?topic=clonezilla-live/doc/04_Create_Recovery_Clonezilla) from Clonezilla.  Before that, you will need a USB drive with Clonezilla installed (see 2).  Alternatively, you can use the dd command in the form *$ dd if=[source] of=[target.iso]*  For example:
+
+`dd if=/dev/sda of=~/my_folder/my_image.iso`
+
+See this [tutorial](https://www.thegeekdiary.com/how-to-backup-linux-os-using-dd-command/) for further details.
 
 ## 2. Create Clonezilla USB
 
