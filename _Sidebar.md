@@ -4,7 +4,7 @@
 ## Algorithms
 1. Google [Cartographer](https://github.com/westpoint-robotics/robot_instructions/wiki#simultaneous-localization-and-mapping-slam) (SLAM)
 
-2. [YOLO](https://github.com/westpoint-robotics/robot_instructions/wiki#object-categorization) - You Only Look Once (Object Classification)
+2. [YOLO](https://github.com/westpoint-robotics/robot_instructions/wiki/Object-Categorization) - You Only Look Once (Object Categorization)
 
 ## Mobile Platforms
 1. [Clearpath Jackal](https://github.com/westpoint-robotics/usma_jackal)  
