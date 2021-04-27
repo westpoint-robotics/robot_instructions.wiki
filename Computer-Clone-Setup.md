@@ -1,27 +1,21 @@
 ## Overview
 
-Setting up a Linux box for the purposes of these instructions, refers to, at bare minimum, installing the most recent distribution of Ubuntu used in the Robotics Research Center (RRC) in the EECS department.  This could be for a development laptop (Dell machines, labeled "ROS3##"), or a companion computer for a robot (e.g. Intel NUC).  The sections below treat development and companion computers the same, with commentary as needed on how you might treat each differently, and in what ways they should be kept in agreement with one another.  Not all steps discussed will be necessary for everyone, or every situation.  Guidance is given for when each step might be appropriate.
+This instruction set covers imaging a computer with a Linux based image.  You will either be burning an Ubuntu image, and completing additional installation and set up using [os-setup](https://github.com/westpoint-robotics/os-setup), or using the image of a computer already configured in a way that should be kept standard.  This could mean a minimally equipped development laptop (Dell machines, labeled "ROS3##"), or a companion computer for a robot (e.g. Intel NUC) that has a complex and extensive solution for SLAM, Object Categorization, and or other such capabilities in place.  The instruction set shows you how to:
+
+1. Find or Create an Image
+2. Create [Clonezilla](https://clonezilla.org/) USB.
+3. Burn an OS or Hard Drive Image to USB.
+4. Use Clonezilla to Image Target Computer
 
 ***
 
-## Development or Companion Computer
+## 1. Find or Create an Image
 
-### If I want to do X, I will need to do Y
+You can find images for [Ubuntu 18.04](http://releases.ubuntu.com/18.04/ubuntu-18.04.5-desktop-amd64.iso) and [Ubuntu 20.04](http://releases.ubuntu.com/20.04/ubuntu-20.04.2.0-desktop-amd64.iso) in the releases pages for ubuntu.com.  **As of April 2021, Ubuntu 20.04 is not widely used in the RRC.**  If you are trying to image a hard drive, and then burn that image to a new target drive, follow [these instructions](https://clonezilla.org/show-live-doc-content.php?topic=clonezilla-live/doc/04_Create_Recovery_Clonezilla) from Clonezilla.  Before that, you will need a USB drive with Clonezilla installed (see 2).
 
-The following is a common list of situations for setting up a Linux box.  Each situation lists the number(s) used to designate relevant Procedure(s) for getting your computer set up.
+## 2. Create Clonezilla USB
 
-* Setting up a development laptop for cadet use: 
-* Setting up a development laptop for faculty use
-* Setting up a companion computer for a robot (e.g. NUC, Brix)
-* Setting up an embedded computer for a robot (e.g. Raspberry Pi, Odroid)
-
-### Procedures
-
-**1. Find or create an image**
-
-   You can find images for [Ubuntu 18.04](http://releases.ubuntu.com/18.04/ubuntu-18.04.5-desktop-amd64.iso) and [Ubuntu 20.04](http://releases.ubuntu.com/20.04/ubuntu-20.04.2.0-desktop-amd64.iso) in the releases pages for ubuntu.com.  **As of April 2021, Ubuntu 20.04 is not widely used in the RRC.**  If you are building your system from scratch, and want precise control, this is the way forward.  Sometimes, however, there may be a development computer, or a robot companion computer you wish to replicate on other machines.  This might be the case if a large amount of work has been done to bring some functionality to a particular robot, and you now want to create a homogeneous swarm, or at least a common foundation for similar, if not identical robots.
-
-   If the latter is the case, you will have to create an image of the computer hard drive you wish to clone to other machines.  There are many ways to create an image of a hard drive; Clonezilla is what is supported in the RRC.  The fastest way forward is to get a USB with Clonezilla installed from one of the faculty.  To proceed from scratch, you will need two 4GB or higher USB drives (one for Clonezilla, and one for your image).
+There are many ways to create an image of a hard drive; Clonezilla is what is supported in the RRC.  The fastest way forward is to get a USB with Clonezilla installed from one of the faculty.  To proceed from scratch, you will need two 4GB or higher USB drives (one for Clonezilla, and one for your image).
   
 *   **Create Clonezilla USB with Linux** 
     
@@ -51,11 +45,11 @@ The following is a common list of situations for setting up a Linux box.  Each s
      C. From MS Windows, run the Rufus program and follow the instructions in the GUI to install Clonezilla Live on your USB flash drive.
 
 
-**2. Burn an image to USB**
+## 3. Burn an OS or Hard Drive Image to USB
 
-   Make sure you have a blank USB of 4GB or larger.  If you are imaging from Windows, use [Rufus](http://rufus.ie/en_US/) to burn your image.  If you are working from a Ubuntu machine, you will use [Startup Disk Creator](https://ubuntu.com/tutorials/create-a-usb-stick-on-ubuntu#3-launch-startup-disk-creator).  You can start at step 3 in the tutorial.
+   Make sure you have a blank USB of 4GB or larger.  If you are imaging from Windows, use [Rufus](http://rufus.ie/en_US/) to burn your image.  If you are working from a Ubuntu machine, you will use [Startup Disk Creator](https://ubuntu.com/tutorials/create-a-usb-stick-on-ubuntu#3-launch-startup-disk-creator).  You can start at step 3 in the tutorial.  
 
-**3. Use Clonezilla to image the desired machine**
+## 4. Use Clonezilla to Image Target Computer
 
   These instructions have been validated with Dell computers, but should apply with little difference to an Intel NUC, Gigabyte Brix, etc.  Note, there are short hand comments used below.  For example, "TAB < OK >" means press <kbd>Tab</kbd> until you highlight "< OK >", and then press <kbd>Enter</kbd>.  What is detailed below essentially follows Clonezilla's [restore disk image instructions](https://clonezilla.org/show-live-doc-content.php?topic=clonezilla-live/doc/02_Restore_disk_image) starting at E.  There may be minor differences, but most will be stylistic.
 
@@ -110,10 +104,5 @@ The following is a common list of situations for setting up a Linux box.  Each s
   Y. Imaging will take several minutes, around 10 to 15.  If everything executes properly, select the option to poweroff.
 
   Z. Once the computer is shut down, unplug the drive with the image, and the drive with Clonezilla.  You should now be able to power on your newly imaged machine and have it boot to the newly burned image.
-  
-**4. Installs and Setup**
 
-This is where ROS installation, installation of other tools (e.g. Google Chrome, terminator, etc.) will take place, as well as any settings will happen.  This can be done step by step, or via script (robot_instructions->system->ros_and_tool_setup.sh).  In the case of the script, you will have to make a few edits, as explained below.
-
-## Embedded Computer
-
+#### TODO: Alternate way to create an image of your HD?  Validate.
