@@ -17,3 +17,8 @@ As implied above, no robotic platform is needed to perform SLAM (from here on "C
    * Onboard: embedded in the mobile platform.  
    * [Microstrain](https://github.com/ros-drivers/microstrain_mips) GX5 series.  
    * Internal to LiDAR (e.g. the Ouster OS1 series), or depth camera (e.g. the RealSense D435i, the "i" indicates an embedded IMU).
+
+## Examples
+
+* [Tracked UGV with Raspberry Pi](https://github.com/westpoint-robotics/robot_instructions/wiki/Example:-SLAM-on-Raspberry-Pi-Tracked-UGV)
+* Jackal with SARA Sensor Frame
