@@ -4,6 +4,11 @@ This instruction set steps through building a small tracked UGV controlled by tw
 ## Mobile Platform
 [SZDroit T200 COTS kit](https://smile.amazon.com/gp/product/B08R3TKHMZ/ref=ppx_yo_dt_b_asin_title_o02_s00?ie=UTF8&psc=1)
 
+**Notes** on building the kit.
+1. Screws for mounting the sides to the electronics deck were too short.  Kit provided 2.5M 8mm screws; 10mm were required.
+2. Tracks had too much slack.  There were 5 extra links per track.  No tool was provided to extract them.  It was sufficient to lock the track in a vice, and use a thin blunted nail and hammer to knock two of the pins, 5 links apart far enough out the other side to be grabable by needle nose pliers.  One pin and five links were then left over, and the nail and hammer could be used to place one of the pins through the newly shortened track.
+3. To mount the tracks on the wheels required the non-toothed wheel furthest from the toothed wheel to remain uninstalled until the tracks were properly placed.
+
 ## Compute to Drive
 [Raspberry Pi 3B+](https://www.raspberrypi.org/products/raspberry-pi-3-model-b-plus/)
 
@@ -13,8 +18,31 @@ This instruction set steps through building a small tracked UGV controlled by tw
 
 [DFRobot Motor Driver Hat repository](https://github.com/DFRobot/DFRobot_RaspberryPi_Motor)
 
+**Notes** for the Install Instructions for [Intel RealSense D400 for RPi](https://dev.intelrealsense.com/docs/using-depth-camera-with-raspberry-pi-3)  
+1. This is covered in "RPi 3B+ installations and setup" above.
+2. Getting the RealSense depth camera to be compatible with RPi 3B+ requires a firmware update.  The firmware should be version FW 5.08.14.0 or beyond.  Updating firmware requires a tool that comes with the [librealsense SDK](https://github.com/IntelRealSense/librealsense)
+   a. `git clone vcpkg`
+
+   b. `cd vcpkg`
+
+   c. `install ninja-build`
+
+   d. If you have cmake version 3.10, but need 3.14 or greater:
+      1. Install packages:
+         `apt install build-essential git`
+
+      2. Get the source code:
+         `git clone https://github.com/Kitware/CMake/; cd CMake`
+
+      3. Compile and install:
+         `./bootstrap && make && sudo make install`
+   
+   e. `./bootstrap-vcpkg.sh`
+
+   ...TODO... FINISH
+
 ## Sensor(s) for SLAM
-[Intel Realsense D345i](https://www.intelrealsense.com/depth-camera-d435i/)
+[Intel Realsense D435i](https://www.intelrealsense.com/depth-camera-d435i/)
 `sudo apt install ros-melodic-realsense2-camera`
 `sudo apt install ros-melodic-realsense2-description`
 
