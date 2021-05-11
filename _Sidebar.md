@@ -28,3 +28,6 @@
 
 ![Velodyne_Puck](https://github.com/westpoint-robotics/robot_instructions/blob/main/visuals/Velodyne_Puck.png)
 ![OS1](https://github.com/westpoint-robotics/robot_instructions/blob/main/visuals/os1.png)
+
+## Example Projects
+1. [SLAM on Raspberry Pi Tracked UGV](https://github.com/westpoint-robotics/robot_instructions/wiki/Example:-SLAM-on-Raspberry-Pi-Tracked-UGV)
