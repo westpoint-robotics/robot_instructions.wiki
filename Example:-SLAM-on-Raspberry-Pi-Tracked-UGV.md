@@ -10,17 +10,24 @@ This instruction set steps through building a small tracked UGV controlled by tw
 3. To mount the tracks on the wheels required the non-toothed wheel furthest from the toothed wheel to remain uninstalled until the tracks were properly placed.
 
 ## Compute to Drive
-[Raspberry Pi 3B+](https://www.raspberrypi.org/products/raspberry-pi-3-model-b-plus/)
+The computer used for motor control (commonly referred to as a "front seat driver" in multi-computer systems) is a [Raspberry Pi 3B+](https://www.raspberrypi.org/products/raspberry-pi-3-model-b-plus/) (referred to as "RPi" from here on).  These instructions guide the reader through installing Ubuntu MATE as the operating system for the RPi, and using the [DFRobot Motor Driver Hat](https://www.dfrobot.com/product-1911.html) to get the SZDroit T200 motors working.  Once the motors spin, the Teleop section describes how to drive the robot with an XBox 360 controller.
 
-[RPi 3B+ installations and setup](https://github.com/westpoint-robotics/usma_embedded_computer/blob/master/rpi3b.md)
+1. [RPi 3B+ installations and setup](https://github.com/westpoint-robotics/usma_embedded_computer/blob/master/rpi3b.md)
+2. [DFRobot Motor Driver Hat repository](https://github.com/DFRobot/DFRobot_RaspberryPi_Motor)
 
-[DFRobot Motor Driver Hat](https://www.dfrobot.com/product-1911.html)
+## Teleop
 
-[DFRobot Motor Driver Hat repository](https://github.com/DFRobot/DFRobot_RaspberryPi_Motor)
+## Sensor(s) for SLAM
+### [Intel Realsense D435i](https://www.intelrealsense.com/depth-camera-d435i/)
+```
+sudo apt install ros-melodic-realsense2-camera
+sudo apt install ros-melodic-realsense2-description
+```
 
 **Notes** for the Install Instructions for [Intel RealSense D400 for RPi](https://dev.intelrealsense.com/docs/using-depth-camera-with-raspberry-pi-3)  
 1. This is covered in "RPi 3B+ installations and setup" above.
 2. Getting the RealSense depth camera to be compatible with RPi 3B+ requires a firmware update.  The firmware should be version FW 5.08.14.0 or beyond.  Updating firmware requires a tool that comes with the [librealsense SDK](https://github.com/IntelRealSense/librealsense)
+   
    a. `git clone vcpkg`
 
    b. `cd vcpkg`
@@ -38,13 +45,12 @@ This instruction set steps through building a small tracked UGV controlled by tw
          `./bootstrap && make && sudo make install`
    
    e. `./bootstrap-vcpkg.sh`
+   
+   f. `./vcpkg integrate install`
+   
+   g. `./vcpkg install realsense2`
 
    ...TODO... FINISH
-
-## Sensor(s) for SLAM
-[Intel Realsense D435i](https://www.intelrealsense.com/depth-camera-d435i/)
-`sudo apt install ros-melodic-realsense2-camera`
-`sudo apt install ros-melodic-realsense2-description`
 
 ## Configurations for SLAM
 
