@@ -1,5 +1,5 @@
 ## Overview
-This instruction set steps through building a small tracked UGV controlled by two DC motors, and using a Raspberry Pi 3B+ (RPi) for primary computation.  The particular mobile platform used is a COTS kit, and the Mobile Platform section outlines the resources for acquiring and building the kit, as well as the aspects that are actually crucial to the project.  The Compute to Drive section covers the hardware, RPi setup, and software required to drive the mobile platform with an XBox Controller.  The remaining sections cover how to get this teleoperable robot to perform Simultaneous Localization and Mapping (SLAM) using an implementation of Google Cartographer that makes use of ROS.  The sensor selections and the software configurations and implementations downstream of those selections are not the only, or necessarily the best way to get an RPi based robot performing SLAM; however, this is meant to be a low barrier to entry example to getting started with a UGV with SLAM capabilities.
+This instruction set steps through building a small tracked UGV controlled by two DC motors, and using a Raspberry Pi 4 (RPi) for primary computation.  The RPi 4 is used, rather than earlier models, as there is no stable support of the Intel RealSense camera used for SLAM for earlier models, and the RPi4 is the first Pi with USB3, which allows for the speeds needed by RealSense.  The particular mobile platform used is a COTS kit, and the Mobile Platform section outlines the resources for acquiring and building the kit, as well as the aspects that are actually crucial to the project.  The Compute to Drive section covers the hardware, RPi setup, and software required to drive the mobile platform with an XBox Controller.  The remaining sections cover how to get this teleoperable robot to perform Simultaneous Localization and Mapping (SLAM) using an implementation of Google Cartographer that makes use of ROS.  The sensor selections and the software configurations and implementations downstream of those selections are not the only, or necessarily the best way to get an RPi based robot performing SLAM; however, this is meant to be a low barrier to entry example to getting started with a UGV with SLAM capabilities.
 
 ## Mobile Platform
 [SZDroit T200 COTS kit](https://smile.amazon.com/gp/product/B08R3TKHMZ/ref=ppx_yo_dt_b_asin_title_o02_s00?ie=UTF8&psc=1)
@@ -12,46 +12,31 @@ This instruction set steps through building a small tracked UGV controlled by tw
 ## Compute to Drive
 The computer used for motor control (commonly referred to as a "front seat driver" in multi-computer systems) is a [Raspberry Pi 3B+](https://www.raspberrypi.org/products/raspberry-pi-3-model-b-plus/) (referred to as "RPi" from here on).  These instructions guide the reader through installing Ubuntu MATE as the operating system for the RPi, and using the [DFRobot Motor Driver Hat](https://www.dfrobot.com/product-1911.html) to get the SZDroit T200 motors working.  Once the motors spin, the Teleop section describes how to drive the robot with an XBox 360 controller.
 
-1. [RPi 3B+ installations and setup](https://github.com/westpoint-robotics/usma_embedded_computer/blob/master/rpi3b.md)
+1. [RPi 4 installations and setup](https://github.com/westpoint-robotics/usma_embedded_computer/blob/master/rpi4.md)
 2. [DFRobot Motor Driver Hat repository](https://github.com/DFRobot/DFRobot_RaspberryPi_Motor)
 
 ## Teleop
 
 ## Sensor(s) for SLAM
 ### [Intel Realsense D435i](https://www.intelrealsense.com/depth-camera-d435i/)
+System space installations:
 ```
-sudo apt install ros-melodic-realsense2-camera
-sudo apt install ros-melodic-realsense2-description
+sudo apt install ros-noetic-realsense2-camera
+sudo apt install ros-noetic-realsense2-description
+sudo apt install ros-noetic-librealsense2
+sudo apt install ros-noetic-pointcloud-to-laserscan
 ```
+In user space:
+```
+cd ~/catkin_ws/src
+git clone https://github.com/westpoint-robotics/usma_LiDAR
+```
+Move "pc2l" within the usma_LiDAR directory into ~/catkin/src.  You may ignore the rest of usma_LiDAR at this stage.
 
-**Notes** for the Install Instructions for [Intel RealSense D400 for RPi](https://dev.intelrealsense.com/docs/using-depth-camera-with-raspberry-pi-3)  
-1. This is covered in "RPi 3B+ installations and setup" above.
-2. Getting the RealSense depth camera to be compatible with RPi 3B+ requires a firmware update.  The firmware should be version FW 5.08.14.0 or beyond.  Updating firmware requires a tool that comes with the [librealsense SDK](https://github.com/IntelRealSense/librealsense)
-   
-   a. `git clone vcpkg`
-
-   b. `cd vcpkg`
-
-   c. `install ninja-build`
-
-   d. If you have cmake version 3.10, but need 3.14 or greater:
-      1. Install packages:
-         `apt install build-essential git`
-
-      2. Get the source code:
-         `git clone https://github.com/Kitware/CMake/; cd CMake`
-
-      3. Compile and install:
-         `./bootstrap && make && sudo make install`
-   
-   e. `./bootstrap-vcpkg.sh`
-   
-   f. `./vcpkg integrate install`
-   
-   g. `./vcpkg install realsense2`
-
-   ...TODO... FINISH
-
+```
+cd ~/catkin_ws
+catkin_make
+```
 ## Configurations for SLAM
 
 ## Compute for SLAM
