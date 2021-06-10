@@ -10,7 +10,7 @@ This instruction set steps through building a small tracked UGV controlled by tw
 3. To mount the tracks on the wheels required the non-toothed wheel furthest from the toothed wheel to remain uninstalled until the tracks were properly placed.
 
 ## Compute to Drive
-The computer used for motor control (commonly referred to as a "front seat driver" in multi-computer systems) is a [Raspberry Pi 3B+](https://www.raspberrypi.org/products/raspberry-pi-3-model-b-plus/) (referred to as "RPi" from here on).  These instructions guide the reader through installing Ubuntu MATE as the operating system for the RPi, and using the [DFRobot Motor Driver Hat](https://www.dfrobot.com/product-1911.html) to get the SZDroit T200 motors working.  Once the motors spin, the Teleop section describes how to drive the robot with an XBox 360 controller.
+The computer used for motor control (commonly referred to as a "front seat driver" in multi-computer systems) is a [Raspberry Pi 4B](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/) (referred to as "RPi" from here on).  These instructions guide the reader through installing Ubuntu MATE as the operating system for the RPi, and using the [DFRobot Motor Driver Hat](https://www.dfrobot.com/product-1911.html) to get the SZDroit T200 motors working.  Once the motors spin, the Teleop section describes how to drive the robot with an XBox 360 controller.
 
 1. [RPi 4 installations and setup](https://github.com/westpoint-robotics/usma_embedded_computer/blob/master/rpi4.md)
 2. [DFRobot Motor Driver Hat repository](https://github.com/DFRobot/DFRobot_RaspberryPi_Motor)
